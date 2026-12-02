@@ -1,0 +1,651 @@
+[gd_scene load_steps=30 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="s_main"]
+[ext_resource type="Script" path="res://scripts/meta.gd" id="s_meta"]
+[ext_resource type="PackedScene" path="res://escenas/jugador.tscn" id="p_jug"]
+[ext_resource type="PackedScene" path="res://escenas/credito.tscn" id="p_cred"]
+[ext_resource type="PackedScene" path="res://escenas/plataforma_movil.tscn" id="p_plat"]
+[ext_resource type="PackedScene" path="res://escenas/trampolin.tscn" id="p_tramp"]
+[ext_resource type="PackedScene" path="res://escenas/punto_control.tscn" id="p_pc"]
+
+[sub_resource type="ProceduralSkyMaterial" id="cielo_mat"]
+sky_top_color = Color(0.22, 0.47, 0.85, 1)
+sky_horizon_color = Color(0.72, 0.84, 0.95, 1)
+ground_horizon_color = Color(0.72, 0.84, 0.95, 1)
+ground_bottom_color = Color(0.25, 0.35, 0.25, 1)
+
+[sub_resource type="Sky" id="cielo"]
+sky_material = SubResource("cielo_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("cielo")
+ambient_light_source = 3
+ambient_light_energy = 0.55
+tonemap_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="cesped"]
+albedo_color = Color(0.18, 0.42, 0.16, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="camino"]
+albedo_color = Color(0.62, 0.62, 0.64, 1)
+
+[sub_resource type="StandardMaterial3D" id="blanco"]
+albedo_color = Color(0.85, 0.85, 0.82, 1)
+
+[sub_resource type="StandardMaterial3D" id="piso"]
+albedo_color = Color(0.55, 0.55, 0.58, 1)
+
+[sub_resource type="StandardMaterial3D" id="uide"]
+albedo_color = Color(0.42, 0.04, 0.13, 1)
+
+[sub_resource type="StandardMaterial3D" id="dorado"]
+albedo_color = Color(0.95, 0.75, 0.2, 1)
+metallic = 0.6
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="rampa"]
+albedo_color = Color(0.95, 0.4, 0.05, 1)
+
+[sub_resource type="StandardMaterial3D" id="plataforma"]
+albedo_color = Color(0.15, 0.5, 0.85, 1)
+
+[sub_resource type="StandardMaterial3D" id="tronco"]
+albedo_color = Color(0.42, 0.28, 0.16, 1)
+
+[sub_resource type="StandardMaterial3D" id="hojas"]
+albedo_color = Color(0.18, 0.5, 0.22, 1)
+
+[sub_resource type="StandardMaterial3D" id="madera"]
+albedo_color = Color(0.6, 0.42, 0.25, 1)
+
+[sub_resource type="StandardMaterial3D" id="negro"]
+albedo_color = Color(0.08, 0.08, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="confeti_mat"]
+albedo_color = Color(1, 1, 1, 1)
+vertex_color_use_as_albedo = true
+
+[sub_resource type="BoxShape3D" id="meta_forma"]
+size = Vector3(2.5, 2.5, 2.5)
+
+[sub_resource type="CylinderMesh" id="birrete_base"]
+top_radius = 0.32
+bottom_radius = 0.32
+height = 0.35
+
+[sub_resource type="BoxMesh" id="birrete_tablero"]
+size = Vector3(1.1, 0.06, 1.1)
+
+[sub_resource type="SphereMesh" id="borla"]
+radius = 0.08
+height = 0.16
+
+[sub_resource type="BoxMesh" id="papelito"]
+size = Vector3(0.1, 0.1, 0.02)
+material = SubResource("confeti_mat")
+
+[sub_resource type="Gradient" id="colores_confeti"]
+offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75, 1)
+colors = PackedColorArray(0.9, 0.2, 0.3, 1, 1, 0.8, 0.1, 1, 0.2, 0.7, 1, 1, 0.3, 0.9, 0.4, 1, 0.8, 0.3, 1, 1)
+
+
+[node name="Main" type="Node3D"]
+script = ExtResource("s_main")
+
+[node name="Entorno" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0, 0.573576, -0.439385, 0.642788, 0.627507, -0.368688, -0.766044, 0.526541, 0, 20, 0)
+light_energy = 1.1
+shadow_enabled = true
+
+[node name="Nivel" type="Node3D" parent="."]
+
+[node name="Suelo" type="CSGBox3D" parent="Nivel" groups=["oculto_en_ar"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+size = Vector3(140, 1, 140)
+material = SubResource("cesped")
+use_collision = true
+
+[node name="Camino" type="CSGBox3D" parent="Nivel" groups=["oculto_en_ar"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 2)
+size = Vector3(5, 0.06, 26)
+material = SubResource("camino")
+use_collision = true
+
+[node name="Portada" type="Node3D" parent="Nivel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14)
+
+[node name="PilarIzq" type="CSGBox3D" parent="Nivel/Portada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 2.5, 0)
+size = Vector3(1.2, 5, 1.2)
+material = SubResource("uide")
+use_collision = true
+
+[node name="PilarDer" type="CSGBox3D" parent="Nivel/Portada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 2.5, 0)
+size = Vector3(1.2, 5, 1.2)
+material = SubResource("uide")
+use_collision = true
+
+[node name="Viga" type="CSGBox3D" parent="Nivel/Portada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.7, 0)
+size = Vector3(10.2, 1.4, 1.4)
+material = SubResource("uide")
+use_collision = true
+
+[node name="Letrero" type="Label3D" parent="Nivel/Portada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.7, 0.72)
+pixel_size = 0.01
+font_size = 110
+outline_size = 0
+modulate = Color(1, 1, 1, 1)
+text = "UIDE"
+
+[node name="Bienvenida" type="Label3D" parent="Nivel/Portada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, 0.72)
+pixel_size = 0.005
+font_size = 64
+outline_size = 12
+modulate = Color(1, 0.85, 0.3, 1)
+text = "Bienvenidos · Sede Loja"
+
+[node name="Edificio" type="CSGCombiner3D" parent="Nivel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+use_collision = true
+
+[node name="Bloque" type="CSGBox3D" parent="Nivel/Edificio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+size = Vector3(16, 7, 12)
+material = SubResource("blanco")
+
+[node name="Interior" type="CSGBox3D" parent="Nivel/Edificio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.35, 0)
+operation = 2
+size = Vector3(15.2, 6.7, 11.2)
+
+[node name="Puerta" type="CSGBox3D" parent="Nivel/Edificio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 5.8)
+operation = 2
+size = Vector3(2.6, 3.4, 1.4)
+
+[node name="VentanaFrente0" type="CSGBox3D" parent="Nivel/Edificio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 4.6, 5.8)
+operation = 2
+size = Vector3(2.6, 1.6, 1.4)
+
+[node name="VentanaBaja0" type="CSGBox3D" parent="Nivel/Edificio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.8, 5.8)
+operation = 2
+size = Vector3(2.6, 1.6, 1.4)
+
+[node name="VentanaFrente1" type="CSGBox3D" parent="Nivel/Edificio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 4.6, 5.8)
+operation = 2
+size = Vector3(2.6, 1.6, 1.4)
+
+[node name="VentanaBaja1" type="CSGBox3D" parent="Nivel/Edificio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.8, 5.8)
+operation = 2
+size = Vector3(2.6, 1.6, 1.4)
+
+[node name="VentanaLado0" type="CSGBox3D" parent="Nivel/Edificio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8, 4.6, -3)
+operation = 2
+size = Vector3(1.4, 1.6, 2.2)
+
+[node name="VentanaLado1" type="CSGBox3D" parent="Nivel/Edificio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8, 4.6, 3)
+operation = 2
+size = Vector3(1.4, 1.6, 2.2)
+
+[node name="Cornisa" type="CSGBox3D" parent="Nivel/Edificio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.2, 0)
+size = Vector3(16.4, 0.4, 12.4)
+material = SubResource("uide")
+
+[node name="NombreEdificio" type="Label3D" parent="Nivel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -3.9)
+pixel_size = 0.008
+font_size = 96
+outline_size = 0
+modulate = Color(0.55, 0.1, 0.22, 1)
+text = "UIDE"
+
+[node name="Facultad" type="Label3D" parent="Nivel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9, -3.9)
+pixel_size = 0.007
+font_size = 48
+outline_size = 0
+modulate = Color(0.15, 0.15, 0.2, 1)
+text = "Ingeniería en Tecnologías de la Información"
+
+[node name="PisoInterior" type="CSGBox3D" parent="Nivel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -10)
+size = Vector3(15, 0.04, 11)
+material = SubResource("piso")
+use_collision = true
+
+[node name="Escritorio" type="CSGBox3D" parent="Nivel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -13)
+size = Vector3(4, 1, 1.2)
+material = SubResource("madera")
+use_collision = true
+
+[node name="LuzAula" type="OmniLight3D" parent="Nivel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -10)
+light_energy = 1.6
+omni_range = 12.0
+
+[node name="Pizarra" type="Label3D" parent="Nivel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, -15.35)
+pixel_size = 0.005
+font_size = 64
+outline_size = 10
+modulate = Color(1, 1, 1, 1)
+text = "Simulación y Realidad Virtual\nLa meta está en la terraza:\nsal y busca las rampas naranjas →"
+
+[node name="PizarraFondo" type="CSGBox3D" parent="Nivel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, -15.45)
+size = Vector3(6, 2.4, 0.1)
+material = SubResource("negro")
+
+[node name="Rampa1" type="CSGBox3D" parent="Nivel"]
+transform = Transform3D(1, 0, 0, 0, 0.962298, -0.271997, 0, 0.271997, 0.962298, 12, 1.1925, 3.0456)
+size = Vector3(3, 0.4, 11.384)
+material = SubResource("rampa")
+use_collision = true
+
+[node name="Plataforma1" type="CSGBox3D" parent="Nivel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.57, -3.3)
+size = Vector3(3, 0.4, 3)
+material = SubResource("plataforma")
+use_collision = true
+
+[node name="Plataforma2" type="CSGBox3D" parent="Nivel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.5, -7.8)
+size = Vector3(3, 0.4, 3)
+material = SubResource("plataforma")
+use_collision = true
+
+[node name="Plataforma3" type="CSGBox3D" parent="Nivel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4.3, -19.5)
+size = Vector3(3, 0.4, 3)
+material = SubResource("plataforma")
+use_collision = true
+
+[node name="RampaSalto" type="CSGBox3D" parent="Nivel"]
+transform = Transform3D(1, 0, 0, 0, 0.940266, -0.340441, 0, 0.340441, 0.940266, -12, 0.8619, 4.0319)
+size = Vector3(3, 0.4, 6.768)
+material = SubResource("rampa")
+use_collision = true
+
+[node name="RampaAterrizaje" type="CSGBox3D" parent="Nivel"]
+transform = Transform3D(1, 0, 0, 0, 0.940266, 0.340441, 0, -0.340441, 0.940266, -12, 0.8619, -6.0319)
+size = Vector3(3, 0.4, 6.768)
+material = SubResource("rampa")
+use_collision = true
+
+[node name="AvisoSalto" type="Label3D" parent="Nivel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 3.5, 8)
+billboard = 1
+pixel_size = 0.005
+font_size = 64
+outline_size = 12
+text = "¡Corre (Shift) y salta!"
+
+[node name="Arbol0" type="Node3D" parent="Nivel" groups=["oculto_en_ar"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 18)
+
+[node name="Tronco" type="CSGCylinder3D" parent="Nivel/Arbol0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+radius = 0.25
+height = 2.4
+material = SubResource("tronco")
+use_collision = true
+
+[node name="Copa" type="CSGSphere3D" parent="Nivel/Arbol0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
+radius = 1.5
+radial_segments = 10
+rings = 6
+material = SubResource("hojas")
+
+[node name="Arbol1" type="Node3D" parent="Nivel" groups=["oculto_en_ar"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 18)
+
+[node name="Tronco" type="CSGCylinder3D" parent="Nivel/Arbol1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+radius = 0.25
+height = 2.4
+material = SubResource("tronco")
+use_collision = true
+
+[node name="Copa" type="CSGSphere3D" parent="Nivel/Arbol1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
+radius = 1.5
+radial_segments = 10
+rings = 6
+material = SubResource("hojas")
+
+[node name="Arbol2" type="Node3D" parent="Nivel" groups=["oculto_en_ar"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 8)
+
+[node name="Tronco" type="CSGCylinder3D" parent="Nivel/Arbol2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+radius = 0.25
+height = 2.4
+material = SubResource("tronco")
+use_collision = true
+
+[node name="Copa" type="CSGSphere3D" parent="Nivel/Arbol2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
+radius = 1.5
+radial_segments = 10
+rings = 6
+material = SubResource("hojas")
+
+[node name="Arbol3" type="Node3D" parent="Nivel" groups=["oculto_en_ar"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 8)
+
+[node name="Tronco" type="CSGCylinder3D" parent="Nivel/Arbol3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+radius = 0.25
+height = 2.4
+material = SubResource("tronco")
+use_collision = true
+
+[node name="Copa" type="CSGSphere3D" parent="Nivel/Arbol3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
+radius = 1.5
+radial_segments = 10
+rings = 6
+material = SubResource("hojas")
+
+[node name="Arbol4" type="Node3D" parent="Nivel" groups=["oculto_en_ar"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -2)
+
+[node name="Tronco" type="CSGCylinder3D" parent="Nivel/Arbol4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+radius = 0.25
+height = 2.4
+material = SubResource("tronco")
+use_collision = true
+
+[node name="Copa" type="CSGSphere3D" parent="Nivel/Arbol4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
+radius = 1.5
+radial_segments = 10
+rings = 6
+material = SubResource("hojas")
+
+[node name="Arbol5" type="Node3D" parent="Nivel" groups=["oculto_en_ar"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -6)
+
+[node name="Tronco" type="CSGCylinder3D" parent="Nivel/Arbol5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+radius = 0.25
+height = 2.4
+material = SubResource("tronco")
+use_collision = true
+
+[node name="Copa" type="CSGSphere3D" parent="Nivel/Arbol5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
+radius = 1.5
+radial_segments = 10
+rings = 6
+material = SubResource("hojas")
+
+[node name="Arbol6" type="Node3D" parent="Nivel" groups=["oculto_en_ar"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -22)
+
+[node name="Tronco" type="CSGCylinder3D" parent="Nivel/Arbol6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+radius = 0.25
+height = 2.4
+material = SubResource("tronco")
+use_collision = true
+
+[node name="Copa" type="CSGSphere3D" parent="Nivel/Arbol6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
+radius = 1.5
+radial_segments = 10
+rings = 6
+material = SubResource("hojas")
+
+[node name="Arbol7" type="Node3D" parent="Nivel" groups=["oculto_en_ar"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -26)
+
+[node name="Tronco" type="CSGCylinder3D" parent="Nivel/Arbol7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+radius = 0.25
+height = 2.4
+material = SubResource("tronco")
+use_collision = true
+
+[node name="Copa" type="CSGSphere3D" parent="Nivel/Arbol7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
+radius = 1.5
+radial_segments = 10
+rings = 6
+material = SubResource("hojas")
+
+[node name="Arbol8" type="Node3D" parent="Nivel" groups=["oculto_en_ar"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -24)
+
+[node name="Tronco" type="CSGCylinder3D" parent="Nivel/Arbol8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+radius = 0.25
+height = 2.4
+material = SubResource("tronco")
+use_collision = true
+
+[node name="Copa" type="CSGSphere3D" parent="Nivel/Arbol8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
+radius = 1.5
+radial_segments = 10
+rings = 6
+material = SubResource("hojas")
+
+[node name="Arbol9" type="Node3D" parent="Nivel" groups=["oculto_en_ar"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -28)
+
+[node name="Tronco" type="CSGCylinder3D" parent="Nivel/Arbol9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+radius = 0.25
+height = 2.4
+material = SubResource("tronco")
+use_collision = true
+
+[node name="Copa" type="CSGSphere3D" parent="Nivel/Arbol9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
+radius = 1.5
+radial_segments = 10
+rings = 6
+material = SubResource("hojas")
+
+[node name="Jugador" parent="." instance=ExtResource("p_jug")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 22)
+
+[node name="PlataformaMovil" parent="." instance=ExtResource("p_plat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4.3, -11)
+desplazamiento = Vector3(0, 0, -5)
+duracion = 3.0
+
+[node name="Trampolin" parent="." instance=ExtResource("p_tramp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4.5, -20)
+
+[node name="PuntoControl1" parent="." instance=ExtResource("p_pc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.77, -3.3)
+
+[node name="PuntoControl2" parent="." instance=ExtResource("p_pc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 4.5, -18.6)
+
+[node name="Creditos" type="Node3D" parent="."]
+
+[node name="Credito1" parent="Creditos" instance=ExtResource("p_cred")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 10)
+
+[node name="Credito2" parent="Creditos" instance=ExtResource("p_cred")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 6)
+
+[node name="Credito3" parent="Creditos" instance=ExtResource("p_cred")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2)
+
+[node name="Credito4" parent="Creditos" instance=ExtResource("p_cred")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1.8, 6)
+
+[node name="Credito5" parent="Creditos" instance=ExtResource("p_cred")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 3.8, -1)
+
+[node name="Credito6" parent="Creditos" instance=ExtResource("p_cred")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1.2, -9)
+
+[node name="Credito7" parent="Creditos" instance=ExtResource("p_cred")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2, 4)
+
+[node name="Credito8" parent="Creditos" instance=ExtResource("p_cred")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.6, -3.3)
+
+[node name="Credito9" parent="Creditos" instance=ExtResource("p_cred")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 4.5, -7.8)
+
+[node name="Credito10" parent="Creditos" instance=ExtResource("p_cred")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 5.4, -13.5)
+
+[node name="Credito11" parent="Creditos" instance=ExtResource("p_cred")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 5.6, -19.5)
+
+[node name="Credito12" parent="Creditos" instance=ExtResource("p_cred")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1, -10)
+
+[node name="Credito13" parent="Creditos" instance=ExtResource("p_cred")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, -10)
+
+[node name="Credito14" parent="Creditos" instance=ExtResource("p_cred")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 8.3, -10)
+
+[node name="Credito15" parent="Creditos" instance=ExtResource("p_cred")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 8.3, -10)
+
+[node name="Meta" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.4, -10)
+script = ExtResource("s_meta")
+
+[node name="Colision" type="CollisionShape3D" parent="Meta"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("meta_forma")
+
+[node name="Birrete" type="Node3D" parent="Meta"]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 1.2, 0)
+
+[node name="Base" type="MeshInstance3D" parent="Meta/Birrete"]
+mesh = SubResource("birrete_base")
+surface_material_override/0 = SubResource("negro")
+
+[node name="Tablero" type="MeshInstance3D" parent="Meta/Birrete"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("birrete_tablero")
+surface_material_override/0 = SubResource("negro")
+
+[node name="Borla" type="MeshInstance3D" parent="Meta/Birrete"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.1, 0.45)
+mesh = SubResource("borla")
+surface_material_override/0 = SubResource("dorado")
+
+[node name="Texto" type="Label3D" parent="Meta"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+billboard = 1
+pixel_size = 0.006
+font_size = 72
+outline_size = 14
+modulate = Color(1, 0.85, 0.3, 1)
+text = "META: GRADUACIÓN"
+
+[node name="Confeti" type="CPUParticles3D" parent="Meta"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+emitting = false
+amount = 300
+lifetime = 3.0
+one_shot = true
+explosiveness = 0.9
+mesh = SubResource("papelito")
+direction = Vector3(0, 1, 0)
+spread = 60.0
+initial_velocity_min = 4.0
+initial_velocity_max = 9.0
+angular_velocity_min = -300.0
+angular_velocity_max = 300.0
+color_initial_ramp = SubResource("colores_confeti")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Estado" type="Label" parent="HUD"]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 460.0
+offset_bottom = 120.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 20
+text = "..."
+
+[node name="Mensaje" type="Label" parent="HUD"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.0
+offset_top = 70.0
+offset_right = 450.0
+offset_bottom = 230.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+autowrap_mode = 3
+text = ""
+
+[node name="Mira" type="Label" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -14.0
+offset_right = 10.0
+offset_bottom = 14.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+text = "+"
+
+[node name="BotonesXR" type="HBoxContainer" parent="HUD"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -440.0
+offset_top = -86.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="BotonVR" type="Button" parent="HUD/BotonesXR"]
+custom_minimum_size = Vector2(190, 60)
+theme_override_font_sizes/font_size = 20
+text = "ENTRAR A VR"
+
+[node name="BotonAR" type="Button" parent="HUD/BotonesXR"]
+custom_minimum_size = Vector2(210, 60)
+theme_override_font_sizes/font_size = 20
+text = "REALIDAD MIXTA"

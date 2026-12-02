@@ -1,0 +1,60 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/jugador.gd" id="1"]
+
+[sub_resource type="CapsuleShape3D" id="cap"]
+radius = 0.35
+height = 1.7
+
+[sub_resource type="StandardMaterial3D" id="mat_reloj"]
+albedo_color = Color(0.1, 0.1, 0.15, 0.85)
+transparency = 1
+
+[node name="Jugador" type="CharacterBody3D"]
+script = ExtResource("1")
+
+[node name="Colision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("cap")
+
+[node name="Cabeza" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camara" type="Camera3D" parent="Cabeza"]
+current = true
+fov = 75.0
+
+[node name="OrigenXR" type="XROrigin3D" parent="."]
+
+[node name="CamaraXR" type="XRCamera3D" parent="OrigenXR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="MensajeVR" type="Label3D" parent="OrigenXR/CamaraXR"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, -1.2)
+pixel_size = 0.0012
+no_depth_test = true
+fixed_size = false
+modulate = Color(1, 0.85, 0.3, 1)
+outline_size = 10
+font_size = 48
+text = ""
+width = 900.0
+autowrap_mode = 3
+
+[node name="ManoIzquierda" type="XRController3D" parent="OrigenXR"]
+tracker = &"left_hand"
+
+[node name="Mano" type="MeshInstance3D" parent="OrigenXR/ManoIzquierda"]
+
+[node name="RelojVR" type="Label3D" parent="OrigenXR/ManoIzquierda"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, 0.04, 0.06)
+pixel_size = 0.0006
+modulate = Color(1, 1, 1, 1)
+outline_size = 8
+font_size = 40
+text = "..."
+
+[node name="ManoDerecha" type="XRController3D" parent="OrigenXR"]
+tracker = &"right_hand"
