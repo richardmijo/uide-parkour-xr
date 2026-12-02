@@ -1,12 +1,14 @@
-[gd_scene load_steps=30 format=3]
+[gd_scene load_steps=31 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="s_main"]
 [ext_resource type="Script" path="res://scripts/meta.gd" id="s_meta"]
+[ext_resource type="Script" path="res://scripts/sonidos.gd" id="s_sonidos"]
 [ext_resource type="PackedScene" path="res://escenas/jugador.tscn" id="p_jug"]
 [ext_resource type="PackedScene" path="res://escenas/credito.tscn" id="p_cred"]
 [ext_resource type="PackedScene" path="res://escenas/plataforma_movil.tscn" id="p_plat"]
 [ext_resource type="PackedScene" path="res://escenas/trampolin.tscn" id="p_tramp"]
 [ext_resource type="PackedScene" path="res://escenas/punto_control.tscn" id="p_pc"]
+[ext_resource type="PackedScene" path="res://escenas/arbol.tscn" id="p_arbol"]
 
 [sub_resource type="ProceduralSkyMaterial" id="cielo_mat"]
 sky_top_color = Color(0.22, 0.47, 0.85, 1)
@@ -22,7 +24,7 @@ background_mode = 2
 sky = SubResource("cielo")
 ambient_light_source = 3
 ambient_light_energy = 0.55
-tonemap_mode = 0
+tonemap_mode = 3
 
 [sub_resource type="StandardMaterial3D" id="cesped"]
 albedo_color = Color(0.18, 0.42, 0.16, 1)
@@ -51,17 +53,14 @@ albedo_color = Color(0.95, 0.4, 0.05, 1)
 [sub_resource type="StandardMaterial3D" id="plataforma"]
 albedo_color = Color(0.15, 0.5, 0.85, 1)
 
-[sub_resource type="StandardMaterial3D" id="tronco"]
-albedo_color = Color(0.42, 0.28, 0.16, 1)
-
-[sub_resource type="StandardMaterial3D" id="hojas"]
-albedo_color = Color(0.18, 0.5, 0.22, 1)
-
 [sub_resource type="StandardMaterial3D" id="madera"]
 albedo_color = Color(0.6, 0.42, 0.25, 1)
 
 [sub_resource type="StandardMaterial3D" id="negro"]
 albedo_color = Color(0.08, 0.08, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="pizarra_malla"]
+size = Vector3(6, 2.4, 0.1)
 
 [sub_resource type="StandardMaterial3D" id="confeti_mat"]
 albedo_color = Color(1, 1, 1, 1)
@@ -94,6 +93,9 @@ colors = PackedColorArray(0.9, 0.2, 0.3, 1, 1, 0.8, 0.1, 1, 0.2, 0.7, 1, 1, 0.3,
 [node name="Main" type="Node3D"]
 script = ExtResource("s_main")
 
+[node name="Sonidos" type="Node" parent="."]
+script = ExtResource("s_sonidos")
+
 [node name="Entorno" type="WorldEnvironment" parent="."]
 environment = SubResource("env")
 
@@ -101,6 +103,7 @@ environment = SubResource("env")
 transform = Transform3D(0.819152, 0, 0.573576, -0.439385, 0.642788, 0.627507, -0.368688, -0.766044, 0.526541, 0, 20, 0)
 light_energy = 1.1
 shadow_enabled = true
+directional_shadow_max_distance = 45.0
 
 [node name="Nivel" type="Node3D" parent="."]
 
@@ -248,10 +251,10 @@ outline_size = 10
 modulate = Color(1, 1, 1, 1)
 text = "Simulación y Realidad Virtual\nLa meta está en la terraza:\nsal y busca las rampas naranjas →"
 
-[node name="PizarraFondo" type="CSGBox3D" parent="Nivel"]
+[node name="PizarraFondo" type="MeshInstance3D" parent="Nivel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, -15.45)
-size = Vector3(6, 2.4, 0.1)
-material = SubResource("negro")
+mesh = SubResource("pizarra_malla")
+surface_material_override/0 = SubResource("negro")
 
 [node name="Rampa1" type="CSGBox3D" parent="Nivel"]
 transform = Transform3D(1, 0, 0, 0, 0.962298, -0.271997, 0, 0.271997, 0.962298, 12, 1.1925, 3.0456)
@@ -272,8 +275,8 @@ material = SubResource("plataforma")
 use_collision = true
 
 [node name="Plataforma3" type="CSGBox3D" parent="Nivel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4.3, -19.5)
-size = Vector3(3, 0.4, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4.3, -19.6)
+size = Vector3(3.8, 0.4, 3.6)
 material = SubResource("plataforma")
 use_collision = true
 
@@ -297,175 +300,35 @@ font_size = 64
 outline_size = 12
 text = "¡Corre (Shift) y salta!"
 
-[node name="Arbol0" type="Node3D" parent="Nivel" groups=["oculto_en_ar"]]
+[node name="Arbol0" parent="Nivel" instance=ExtResource("p_arbol")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 18)
 
-[node name="Tronco" type="CSGCylinder3D" parent="Nivel/Arbol0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-radius = 0.25
-height = 2.4
-material = SubResource("tronco")
-use_collision = true
-
-[node name="Copa" type="CSGSphere3D" parent="Nivel/Arbol0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
-radius = 1.5
-radial_segments = 10
-rings = 6
-material = SubResource("hojas")
-
-[node name="Arbol1" type="Node3D" parent="Nivel" groups=["oculto_en_ar"]]
+[node name="Arbol1" parent="Nivel" instance=ExtResource("p_arbol")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 18)
 
-[node name="Tronco" type="CSGCylinder3D" parent="Nivel/Arbol1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-radius = 0.25
-height = 2.4
-material = SubResource("tronco")
-use_collision = true
-
-[node name="Copa" type="CSGSphere3D" parent="Nivel/Arbol1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
-radius = 1.5
-radial_segments = 10
-rings = 6
-material = SubResource("hojas")
-
-[node name="Arbol2" type="Node3D" parent="Nivel" groups=["oculto_en_ar"]]
+[node name="Arbol2" parent="Nivel" instance=ExtResource("p_arbol")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 8)
 
-[node name="Tronco" type="CSGCylinder3D" parent="Nivel/Arbol2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-radius = 0.25
-height = 2.4
-material = SubResource("tronco")
-use_collision = true
-
-[node name="Copa" type="CSGSphere3D" parent="Nivel/Arbol2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
-radius = 1.5
-radial_segments = 10
-rings = 6
-material = SubResource("hojas")
-
-[node name="Arbol3" type="Node3D" parent="Nivel" groups=["oculto_en_ar"]]
+[node name="Arbol3" parent="Nivel" instance=ExtResource("p_arbol")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 8)
 
-[node name="Tronco" type="CSGCylinder3D" parent="Nivel/Arbol3"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-radius = 0.25
-height = 2.4
-material = SubResource("tronco")
-use_collision = true
-
-[node name="Copa" type="CSGSphere3D" parent="Nivel/Arbol3"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
-radius = 1.5
-radial_segments = 10
-rings = 6
-material = SubResource("hojas")
-
-[node name="Arbol4" type="Node3D" parent="Nivel" groups=["oculto_en_ar"]]
+[node name="Arbol4" parent="Nivel" instance=ExtResource("p_arbol")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -2)
 
-[node name="Tronco" type="CSGCylinder3D" parent="Nivel/Arbol4"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-radius = 0.25
-height = 2.4
-material = SubResource("tronco")
-use_collision = true
-
-[node name="Copa" type="CSGSphere3D" parent="Nivel/Arbol4"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
-radius = 1.5
-radial_segments = 10
-rings = 6
-material = SubResource("hojas")
-
-[node name="Arbol5" type="Node3D" parent="Nivel" groups=["oculto_en_ar"]]
+[node name="Arbol5" parent="Nivel" instance=ExtResource("p_arbol")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -6)
 
-[node name="Tronco" type="CSGCylinder3D" parent="Nivel/Arbol5"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-radius = 0.25
-height = 2.4
-material = SubResource("tronco")
-use_collision = true
-
-[node name="Copa" type="CSGSphere3D" parent="Nivel/Arbol5"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
-radius = 1.5
-radial_segments = 10
-rings = 6
-material = SubResource("hojas")
-
-[node name="Arbol6" type="Node3D" parent="Nivel" groups=["oculto_en_ar"]]
+[node name="Arbol6" parent="Nivel" instance=ExtResource("p_arbol")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -22)
 
-[node name="Tronco" type="CSGCylinder3D" parent="Nivel/Arbol6"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-radius = 0.25
-height = 2.4
-material = SubResource("tronco")
-use_collision = true
-
-[node name="Copa" type="CSGSphere3D" parent="Nivel/Arbol6"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
-radius = 1.5
-radial_segments = 10
-rings = 6
-material = SubResource("hojas")
-
-[node name="Arbol7" type="Node3D" parent="Nivel" groups=["oculto_en_ar"]]
+[node name="Arbol7" parent="Nivel" instance=ExtResource("p_arbol")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -26)
 
-[node name="Tronco" type="CSGCylinder3D" parent="Nivel/Arbol7"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-radius = 0.25
-height = 2.4
-material = SubResource("tronco")
-use_collision = true
-
-[node name="Copa" type="CSGSphere3D" parent="Nivel/Arbol7"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
-radius = 1.5
-radial_segments = 10
-rings = 6
-material = SubResource("hojas")
-
-[node name="Arbol8" type="Node3D" parent="Nivel" groups=["oculto_en_ar"]]
+[node name="Arbol8" parent="Nivel" instance=ExtResource("p_arbol")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -24)
 
-[node name="Tronco" type="CSGCylinder3D" parent="Nivel/Arbol8"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-radius = 0.25
-height = 2.4
-material = SubResource("tronco")
-use_collision = true
-
-[node name="Copa" type="CSGSphere3D" parent="Nivel/Arbol8"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
-radius = 1.5
-radial_segments = 10
-rings = 6
-material = SubResource("hojas")
-
-[node name="Arbol9" type="Node3D" parent="Nivel" groups=["oculto_en_ar"]]
+[node name="Arbol9" parent="Nivel" instance=ExtResource("p_arbol")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -28)
-
-[node name="Tronco" type="CSGCylinder3D" parent="Nivel/Arbol9"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-radius = 0.25
-height = 2.4
-material = SubResource("tronco")
-use_collision = true
-
-[node name="Copa" type="CSGSphere3D" parent="Nivel/Arbol9"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
-radius = 1.5
-radial_segments = 10
-rings = 6
-material = SubResource("hojas")
 
 [node name="Jugador" parent="." instance=ExtResource("p_jug")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 22)
@@ -480,9 +343,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4.5, -20)
 
 [node name="PuntoControl1" parent="." instance=ExtResource("p_pc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.77, -3.3)
+orden = 1
+rotacion_salida_grados = 34.0
 
 [node name="PuntoControl2" parent="." instance=ExtResource("p_pc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 4.5, -18.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4.5, -18.4)
+orden = 2
+rotacion_salida_grados = 0.0
 
 [node name="Creditos" type="Node3D" parent="."]
 
@@ -533,6 +400,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 8.3, -10)
 
 [node name="Meta" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.4, -10)
+collision_layer = 0
+collision_mask = 2
 script = ExtResource("s_meta")
 
 [node name="Colision" type="CollisionShape3D" parent="Meta"]
@@ -649,3 +518,19 @@ text = "ENTRAR A VR"
 custom_minimum_size = Vector2(210, 60)
 theme_override_font_sizes/font_size = 20
 text = "REALIDAD MIXTA"
+
+[node name="BotonReiniciar" type="Button" parent="HUD"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -130.0
+offset_top = -90.0
+offset_right = 130.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 22
+text = "JUGAR DE NUEVO"

@@ -3,7 +3,7 @@
 Proyecto de ejemplo en **Godot 4.7** para la materia *Simulación y Realidad Virtual* (UIDE Loja, oct 2026 – feb 2027).
 Un recorrido 3D por un campus UIDE: entras por la portada, recorres el edificio, subes rampas, saltas entre plataformas, te subes a una plataforma móvil, usas un trampolín y llegas a la terraza para "graduarte". Se juega en el computador y en un **Meta Quest** desde el navegador (WebXR).
 
-**Jugar en línea:** `https://TU-USUARIO.github.io/uide-parkour-xr/`
+**Jugar en línea:** https://richardmijo.github.io/uide-parkour-xr/
 
 ## Controles
 
@@ -14,18 +14,22 @@ Un recorrido 3D por un campus UIDE: entras por la portada, recorres el edificio,
 | Mouse: mirar | Mover la cabeza |
 | Espacio: saltar | Botón A o gatillo derecho: saltar |
 | Shift: correr | Presionar el stick izquierdo: correr |
-| R: volver al último punto de control | Stick derecho: girar de a 30° |
+| V: cambiar entre 3ª y 1ª persona | — |
+| R: volver al último punto de control | Botón B o Y: volver al último punto de control |
+| N: reiniciar partida completa | Stick derecho: girar de a 30° |
 
 ## Qué muestra de Godot
 
-- **Nodos y escenas reutilizables (instancias):** `credito.tscn`, `plataforma_movil.tscn`, `trampolin.tscn` y `punto_control.tscn` se colocan muchas veces en `main.tscn`.
+- **Nodos y escenas reutilizables (instancias):** `credito.tscn`, `plataforma_movil.tscn`, `trampolin.tscn`, `punto_control.tscn` y `arbol.tscn` se colocan muchas veces en `main.tscn`.
+- **Personaje y cámara:** avatar 3D articulado en `jugador.tscn` con animación procedural, `SpringArm3D` para tercera persona y cambio a primera persona (`V`).
 - **CSG:** el edificio es un bloque al que se le restan el interior, la puerta y las ventanas (`Nivel/Edificio`).
-- **Física:** `CharacterBody3D` para el jugador, `AnimatableBody3D` para la plataforma móvil y `Area3D` para monedas, trampolín, puntos de control y meta.
-- **Señales:** las monedas avisan con `recogido`, la meta con `alcanzada`, y `main.gd` lleva la cuenta.
-- **Tweens:** la plataforma móvil y la animación al tomar una moneda.
+- **Física y capas:** `CharacterBody3D` con *coyote time* y *jump buffer*, `AnimatableBody3D` para la plataforma móvil, `Area3D` en capa dedicada para monedas, trampolín, puntos de control y meta.
+- **Señales:** las monedas avisan con `recogido`, la meta con `alcanzada`, el jugador avisa saltos/caídas y `main.gd` coordina el HUD y los sonidos.
+- **Audio procedural:** `sonidos.gd` sintetiza efectos `AudioStreamWAV` en memoria con audio espacial 3D (`AudioStreamPlayer3D`).
+- **Tweens:** la plataforma móvil, el rebote del trampolín y la animación al tomar una moneda.
 - **Partículas:** confeti al llegar a la meta (`CPUParticles3D`).
 - **@export:** cambia en el Inspector la velocidad, el salto, la fuerza del trampolín o el recorrido de la plataforma.
-- **XR:** `XROrigin3D`, `XRCamera3D` y `XRController3D`, con entrada a VR y a realidad mixta por WebXR.
+- **XR:** `XROrigin3D`, `XRCamera3D` y `XRController3D` con manos visibles, reloj en la muñeca y entrada a VR o realidad mixta por WebXR.
 - **Rendimiento:** la esquina superior izquierda muestra el tiempo por cuadro (ms) y los fps.
 
 ## Estructura

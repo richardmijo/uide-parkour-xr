@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=25 format=3]
 
 [ext_resource type="Script" path="res://scripts/jugador.gd" id="1"]
 
@@ -6,21 +6,195 @@
 radius = 0.35
 height = 1.7
 
+[sub_resource type="SphereShape3D" id="forma_camara"]
+radius = 0.2
+
+[sub_resource type="StandardMaterial3D" id="mat_chaqueta"]
+albedo_color = Color(0.42, 0.04, 0.13, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="mat_dorado"]
+albedo_color = Color(0.95, 0.75, 0.2, 1)
+metallic = 0.3
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="mat_pantalon"]
+albedo_color = Color(0.14, 0.18, 0.24, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="mat_zapato"]
+albedo_color = Color(0.9, 0.9, 0.92, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="mat_piel"]
+albedo_color = Color(0.88, 0.7, 0.58, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="mat_cabello"]
+albedo_color = Color(0.16, 0.11, 0.08, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="mat_visor"]
+albedo_color = Color(0.08, 0.1, 0.14, 1)
+metallic = 0.5
+roughness = 0.15
+emission_enabled = true
+emission = Color(0.1, 0.45, 0.7, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="StandardMaterial3D" id="mat_mochila"]
+albedo_color = Color(0.2, 0.24, 0.3, 1)
+roughness = 0.8
+
 [sub_resource type="StandardMaterial3D" id="mat_reloj"]
-albedo_color = Color(0.1, 0.1, 0.15, 0.85)
+albedo_color = Color(0.08, 0.1, 0.15, 0.88)
 transparency = 1
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="mesh_pantalon"]
+size = Vector3(0.18, 0.56, 0.2)
+
+[sub_resource type="BoxMesh" id="mesh_zapato"]
+size = Vector3(0.2, 0.14, 0.28)
+
+[sub_resource type="BoxMesh" id="mesh_chaqueta"]
+size = Vector3(0.5, 0.58, 0.28)
+
+[sub_resource type="BoxMesh" id="mesh_franja"]
+size = Vector3(0.52, 0.08, 0.3)
+
+[sub_resource type="BoxMesh" id="mesh_mochila"]
+size = Vector3(0.36, 0.42, 0.16)
+
+[sub_resource type="BoxMesh" id="mesh_manga"]
+size = Vector3(0.15, 0.42, 0.16)
+
+[sub_resource type="BoxMesh" id="mesh_mano"]
+size = Vector3(0.13, 0.13, 0.13)
+
+[sub_resource type="BoxMesh" id="mesh_craneo"]
+size = Vector3(0.34, 0.34, 0.34)
+
+[sub_resource type="BoxMesh" id="mesh_cabello"]
+size = Vector3(0.37, 0.14, 0.37)
+
+[sub_resource type="BoxMesh" id="mesh_visor"]
+size = Vector3(0.3, 0.1, 0.06)
+
+[sub_resource type="BoxMesh" id="mesh_control_vr"]
+size = Vector3(0.08, 0.07, 0.14)
+
+[sub_resource type="BoxMesh" id="mesh_fondo_reloj"]
+size = Vector3(0.15, 0.095, 0.006)
 
 [node name="Jugador" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
 script = ExtResource("1")
 
 [node name="Colision" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 shape = SubResource("cap")
 
-[node name="Cabeza" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+[node name="Cuerpo" type="Node3D" parent="."]
 
-[node name="Camara" type="Camera3D" parent="Cabeza"]
+[node name="PiernaIzq" type="Node3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.68, 0)
+
+[node name="Pantalon" type="MeshInstance3D" parent="Cuerpo/PiernaIzq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, 0)
+mesh = SubResource("mesh_pantalon")
+surface_material_override/0 = SubResource("mat_pantalon")
+
+[node name="Zapato" type="MeshInstance3D" parent="Cuerpo/PiernaIzq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.61, -0.04)
+mesh = SubResource("mesh_zapato")
+surface_material_override/0 = SubResource("mat_zapato")
+
+[node name="PiernaDer" type="Node3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.68, 0)
+
+[node name="Pantalon" type="MeshInstance3D" parent="Cuerpo/PiernaDer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, 0)
+mesh = SubResource("mesh_pantalon")
+surface_material_override/0 = SubResource("mat_pantalon")
+
+[node name="Zapato" type="MeshInstance3D" parent="Cuerpo/PiernaDer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.61, -0.04)
+mesh = SubResource("mesh_zapato")
+surface_material_override/0 = SubResource("mat_zapato")
+
+[node name="Torso" type="Node3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
+
+[node name="Chaqueta" type="MeshInstance3D" parent="Cuerpo/Torso"]
+mesh = SubResource("mesh_chaqueta")
+surface_material_override/0 = SubResource("mat_chaqueta")
+
+[node name="FranjaDorada" type="MeshInstance3D" parent="Cuerpo/Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+mesh = SubResource("mesh_franja")
+surface_material_override/0 = SubResource("mat_dorado")
+
+[node name="Mochila" type="MeshInstance3D" parent="Cuerpo/Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.2)
+mesh = SubResource("mesh_mochila")
+surface_material_override/0 = SubResource("mat_mochila")
+
+[node name="BrazoIzq" type="Node3D" parent="Cuerpo/Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.22, 0)
+
+[node name="Manga" type="MeshInstance3D" parent="Cuerpo/Torso/BrazoIzq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+mesh = SubResource("mesh_manga")
+surface_material_override/0 = SubResource("mat_chaqueta")
+
+[node name="Mano" type="MeshInstance3D" parent="Cuerpo/Torso/BrazoIzq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+mesh = SubResource("mesh_mano")
+surface_material_override/0 = SubResource("mat_piel")
+
+[node name="BrazoDer" type="Node3D" parent="Cuerpo/Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 0.22, 0)
+
+[node name="Manga" type="MeshInstance3D" parent="Cuerpo/Torso/BrazoDer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+mesh = SubResource("mesh_manga")
+surface_material_override/0 = SubResource("mat_chaqueta")
+
+[node name="Mano" type="MeshInstance3D" parent="Cuerpo/Torso/BrazoDer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+mesh = SubResource("mesh_mano")
+surface_material_override/0 = SubResource("mat_piel")
+
+[node name="CabezaVisual" type="Node3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.46, 0)
+
+[node name="Craneo" type="MeshInstance3D" parent="Cuerpo/CabezaVisual"]
+mesh = SubResource("mesh_craneo")
+surface_material_override/0 = SubResource("mat_piel")
+
+[node name="Cabello" type="MeshInstance3D" parent="Cuerpo/CabezaVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0.01)
+mesh = SubResource("mesh_cabello")
+surface_material_override/0 = SubResource("mat_cabello")
+
+[node name="VisorXR" type="MeshInstance3D" parent="Cuerpo/CabezaVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.17)
+mesh = SubResource("mesh_visor")
+surface_material_override/0 = SubResource("mat_visor")
+
+[node name="Cabeza" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+
+[node name="BrazoCamara" type="SpringArm3D" parent="Cabeza"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+collision_mask = 1
+shape = SubResource("forma_camara")
+spring_length = 3.8
+margin = 0.1
+
+[node name="Camara" type="Camera3D" parent="Cabeza/BrazoCamara"]
 current = true
 fov = 75.0
 
@@ -46,6 +220,15 @@ autowrap_mode = 3
 tracker = &"left_hand"
 
 [node name="Mano" type="MeshInstance3D" parent="OrigenXR/ManoIzquierda"]
+visible = false
+mesh = SubResource("mesh_control_vr")
+surface_material_override/0 = SubResource("mat_chaqueta")
+
+[node name="FondoReloj" type="MeshInstance3D" parent="OrigenXR/ManoIzquierda"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, 0.033, 0.056)
+mesh = SubResource("mesh_fondo_reloj")
+surface_material_override/0 = SubResource("mat_reloj")
 
 [node name="RelojVR" type="Label3D" parent="OrigenXR/ManoIzquierda"]
 visible = false
@@ -58,3 +241,8 @@ text = "..."
 
 [node name="ManoDerecha" type="XRController3D" parent="OrigenXR"]
 tracker = &"right_hand"
+
+[node name="Mano" type="MeshInstance3D" parent="OrigenXR/ManoDerecha"]
+visible = false
+mesh = SubResource("mesh_control_vr")
+surface_material_override/0 = SubResource("mat_chaqueta")

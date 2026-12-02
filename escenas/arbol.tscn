@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3]
+
+[sub_resource type="CylinderShape3D" id="col_tronco"]
+radius = 0.25
+height = 2.4
+
+[sub_resource type="CylinderMesh" id="mesh_tronco"]
+top_radius = 0.22
+bottom_radius = 0.28
+height = 2.4
+radial_segments = 10
+
+[sub_resource type="StandardMaterial3D" id="mat_tronco"]
+albedo_color = Color(0.42, 0.28, 0.16, 1)
+roughness = 0.9
+
+[sub_resource type="SphereMesh" id="mesh_copa"]
+radius = 1.5
+height = 3.0
+radial_segments = 10
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="mat_hojas"]
+albedo_color = Color(0.18, 0.5, 0.22, 1)
+roughness = 0.9
+
+[node name="Arbol" type="StaticBody3D" groups=["oculto_en_ar"]]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Colision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("col_tronco")
+
+[node name="Tronco" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+mesh = SubResource("mesh_tronco")
+surface_material_override/0 = SubResource("mat_tronco")
+
+[node name="Copa" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
+mesh = SubResource("mesh_copa")
+surface_material_override/0 = SubResource("mat_hojas")
